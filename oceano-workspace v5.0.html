@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Oceano Workspace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg-main: #02091a;
+      --card-bg: rgba(9, 24, 54, 0.92);
+      --card-border: rgba(56, 189, 248, 0.28);
+      --card-soft-border: rgba(148, 163, 184, 0.28);
+      --text-main: #f9fafb;
+      --text-soft: #9ca3af;
+      --accent: #1d9bff;
+      --accent-strong: #22c1ff;
+      --accent-soft: rgba(37, 99, 235, 0.3);
+      --danger: #f97373;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.75);
+      --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.85);
+      --shadow-neon: 0 0 25px rgba(34, 193, 255, 0.6);
+      --transition: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #020617;
+    }
+
+    /* TEMAS DE FUNDO */
+
+    body.theme-ocean {
+      background:
+        radial-gradient(circle at top left, #102a6b 0, transparent 55%),
+        radial-gradient(circle at bottom right, #0b5fad 0, transparent 50%),
+        linear-gradient(135deg, #041028, #031a33);
+    }
+
+    body.theme-dark {
+      background:
+        radial-gradient(circle at top left, #0f172a 0, transparent 55%),
+        radial-gradient(circle at bottom right, #020617 0, transparent 55%),
+        linear-gradient(135deg, #020617, #020617);
+    }
+
+    body.theme-purple {
+      background:
+        radial-gradient(circle at top left, #4c1d95 0, transparent 55%),
+        radial-gradient(circle at bottom right, #7c2dba 0, transparent 50%),
+        linear-gradient(135deg, #0b1020, #1e1033);
+    }
+
+    body.theme-green {
+      background:
+        radial-gradient(circle at top left, #047857 0, transparent 55%),
+        radial-gradient(circle at bottom right, #15803d 0, transparent 50%),
+        linear-gradient(135deg, #022c22, #052e16);
+    }
+
+    .page {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* HEADER estilo site Oceano */
+    .top-bar {
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.45), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      backdrop-filter: blur(18px);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: contain;
+      padding: 4px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0b4aa3);
+      box-shadow: 0 0 25px rgba(34, 193, 255, 0.9);
+      border: 1px solid rgba(191, 219, 254, 0.25);
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .title-main {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .title-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-soft);
+    }
+
+    .primary-btn {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(191, 219, 254, 0.7);
+      background: linear-gradient(135deg, #23b2ff, #0b7bf3);
+      color: #e5f4ff;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-neon);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .primary-btn span {
+      font-size: 16px;
+      line-height: 1;
+      margin-top: -1px;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 30px rgba(34, 193, 255, 0.9);
+    }
+
+    /* Conteúdo principal */
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .content-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .content-header h2 span {
+      color: var(--accent-strong);
+    }
+
+    .content-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-soft);
+      opacity: 0.8;
+    }
+
+    .folder-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .folder-card {
+      position: relative;
+      padding: 14px 14px 12px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), rgba(8, 25, 53, 0.96));
+      border: 1px solid var(--card-soft-border);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .folder-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(56, 189, 248, 0)) border-box;
+      mask:
+        linear-gradient(#000 0 0) padding-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .folder-card:hover::before {
+      opacity: 1;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .folder-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.9), rgba(15, 23, 42, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+      flex-shrink: 0;
+    }
+
+    .folder-icon {
+      font-size: 20px;
+    }
+
+    .folder-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .folder-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .folder-tag {
+      font-size: 11px;
+      color: var(--accent-strong);
+    }
+
+    .folder-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .folder-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .folder-count-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      box-shadow: 0 0 8px rgba(34, 193, 255, 0.8);
+    }
+
+    .folder-actions {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .folder-action-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .folder-action-btn:hover {
+      border-color: var(--accent-strong);
+      background: rgba(15, 23, 42, 1);
+      box-shadow: 0 0 8px rgba(34, 193, 255, 0.75);
+    }
+
+    .folder-action-btn.danger:hover {
+      border-color: #fb7185;
+      background: rgba(127, 29, 29, 0.95);
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
+    }
+
+    .empty-state {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.7);
+      font-size: 13px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    /* Backdrop & modais */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .backdrop.show {
+      display: flex;
+    }
+
+    .window {
+      width: min(480px, 94vw);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.25), rgba(8, 16, 35, 0.97));
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .window-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .window-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .window-subtitle {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .window-body {
+      padding: 14px 16px 16px;
+      max-height: 70vh;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .window-close {
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select {
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    select:focus {
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 1px rgba(34, 193, 255, 0.5);
+    }
+
+    .site-item {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      margin-bottom: 8px;
+      cursor: grab;
+      transition: var(--transition);
+      font-size: 12px;
+    }
+
+    .site-item:hover {
+      border-color: var(--accent-strong);
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 0 14px rgba(34, 193, 255, 0.7);
+    }
+
+    .site-item.dragging {
+      opacity: 0.6;
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .window-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .sec-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .primary-small {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(191, 219, 254, 0.8);
+      background: linear-gradient(135deg, #23b2ff, #0b7bf3);
+      color: #e5f4ff;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: var(--shadow-neon);
+    }
+
+    footer {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+      padding: 8px 0 18px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 700px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 18px;
+      }
+
+      .top-right {
+        align-self: stretch;
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="top-left">
+        <img src="oceano-logo.png" alt="Oceano Tecnologia" class="logo-img" id="appLogo">
+        <div class="title-wrap">
+          <div class="title-main" id="appTitle">OCEANO TECNOLOGIA</div>
+          <div class="title-sub" id="appSubtitle">Seu desktop inteligente de atalhos para a web</div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="pill" id="topClock">--:--</div>
+        <button class="primary-btn" id="settingsBtn">⚙️ Configurações</button>
+        <button class="primary-btn" id="importBtn">📥 Importar</button>
+        <button class="primary-btn" id="exportBtn">📤 Exportar</button>
+        <button class="primary-btn" id="newFolderBtn"><span>+</span> Nova pasta</button>
+        <input type="file" id="importInput" accept="application/json" style="display:none" />
+      </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <section>
+      <div class="content-header">
+        <div>
+          <h2>A tecnologia que organiza o que é mais <span>importante</span>.</h2>
+          <p>Crie pastas temáticas e salve seus sites de IA, estudos, bancos, trabalho e muito mais.</p>
+        </div>
+        <div class="hint">Dica: use emojis para diferenciar as pastas (💻, 🤖, 📚, 💰...).</div>
+      </div>
+
+      <div id="folderGrid" class="folder-grid"></div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        Nenhuma pasta criada ainda. Clique em <strong>“Nova pasta”</strong> para começar.
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Oceano Workspace • Tudo é salvo localmente no seu navegador (sem nuvem).
+  </footer>
+
+  <!-- MODAL PASTA -->
+  <div class="backdrop" id="folderModal">
+    <div class="window">
+      <div class="window-header">
+        <div>
+          <div class="window-title" id="folderModalTitle">Pasta</div>
+          <div class="window-subtitle" id="folderModalSubtitle"></div>
+        </div>
+        <button class="window-close" id="folderModalClose">×</button>
+      </div>
+      <div class="window-body">
+        <button class="primary-small" id="addSiteBtn">+ Adicionar site</button>
+        <div id="siteList" style="margin-top:12px;"></div>
+        <div class="window-actions">
+          <button class="primary-small" id="saveOrderBtn" style="display:none;">Salvar alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FORMULÁRIO (criar/editar pasta e site) -->
+  <div class="backdrop" id="formModal">
+    <div class="window">
+      <div class="window-header">
+        <div>
+          <div class="window-title" id="formModalTitle"></div>
+          <div class="window-subtitle" id="formModalSubtitle"></div>
+        </div>
+        <button class="window-close" id="formModalClose">×</button>
+      </div>
+      <div class="window-body">
+        <div id="formContent"></div>
+        <div class="window-actions">
+          <button class="sec-btn" id="formCancel">Cancelar</button>
+          <button class="primary-small" id="formSave">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIGURAÇÕES -->
+  <div class="backdrop" id="settingsModal">
+    <div class="window">
+      <div class="window-header">
+        <div>
+          <div class="window-title">Configurações do Workspace</div>
+          <div class="window-subtitle">Personalize o nome, logo e tema de fundo</div>
+        </div>
+        <button class="window-close" id="settingsClose">×</button>
+      </div>
+      <div class="window-body">
+        <div class="field-group">
+          <label>Nome / Título</label>
+          <input id="settingsTitleInput" type="text" placeholder="Ex: OCEANO TECNOLOGIA">
+        </div>
+        <div class="field-group">
+          <label>Frase / Subtítulo</label>
+          <input id="settingsSubtitleInput" type="text" placeholder="Ex: Seu desktop inteligente de atalhos para a web">
+        </div>
+        <div class="field-group">
+          <label>Logo (URL ou nome do arquivo na mesma pasta)</label>
+          <input id="settingsLogoInput" type="text" placeholder="Ex: oceano-logo.png ou https://...">
+        </div>
+        <div class="field-group">
+          <label>Tema de fundo</label>
+          <select id="settingsThemeSelect">
+            <option value="ocean">Oceano azul (padrão)</option>
+            <option value="dark">Escuro neutro</option>
+            <option value="purple">Roxo neon</option>
+            <option value="green">Verde esmeralda</option>
+          </select>
+        </div>
+        <div class="window-actions">
+          <button class="sec-btn" id="settingsCancel">Cancelar</button>
+          <button class="primary-small" id="settingsSave">Salvar configurações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "oceanoWorkspaceGlass";
+
+    const defaultSettings = {
+      title: "OCEANO TECNOLOGIA",
+      subtitle: "Seu desktop inteligente de atalhos para a web",
+      logo: "oceano-logo.png",
+      theme: "ocean"
+    };
+
+    const uuid = () =>
+      Math.random().toString(36).substring(2) + Date.now().toString(36);
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { folders: [], settings: { ...defaultSettings } };
+        const parsed = JSON.parse(raw);
+        return {
+          folders: parsed.folders || [],
+          settings: parsed.settings ? { ...defaultSettings, ...parsed.settings } : { ...defaultSettings }
+        };
+      } catch {
+        return { folders: [], settings: { ...defaultSettings } };
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadData();
+    let currentFolderId = null;
+    let currentFormContext = null;
+    let pendingReorder = { folderId: null, dirty: false };
+
+    const folderGrid = document.getElementById("folderGrid");
+    const emptyState = document.getElementById("emptyState");
+    const newFolderBtn = document.getElementById("newFolderBtn");
+
+    const folderModal = document.getElementById("folderModal");
+    const folderModalTitle = document.getElementById("folderModalTitle");
+    const folderModalSubtitle = document.getElementById("folderModalSubtitle");
+    const folderModalClose = document.getElementById("folderModalClose");
+    const siteList = document.getElementById("siteList");
+    const addSiteBtn = document.getElementById("addSiteBtn");
+    const saveOrderBtn = document.getElementById("saveOrderBtn");
+
+    const formModal = document.getElementById("formModal");
+    const formModalTitle = document.getElementById("formModalTitle");
+    const formModalSubtitle = document.getElementById("formModalSubtitle");
+    const formContent = document.getElementById("formContent");
+    const formModalClose = document.getElementById("formModalClose");
+    const formCancel = document.getElementById("formCancel");
+    const formSave = document.getElementById("formSave");
+
+    const topClock = document.getElementById("topClock");
+
+    const appTitle = document.getElementById("appTitle");
+    const appSubtitle = document.getElementById("appSubtitle");
+    const appLogo = document.getElementById("appLogo");
+
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsModal = document.getElementById("settingsModal");
+    const settingsClose = document.getElementById("settingsClose");
+    const settingsCancel = document.getElementById("settingsCancel");
+    const settingsSave = document.getElementById("settingsSave");
+    const settingsTitleInput = document.getElementById("settingsTitleInput");
+    const settingsSubtitleInput = document.getElementById("settingsSubtitleInput");
+    const settingsLogoInput = document.getElementById("settingsLogoInput");
+    const settingsThemeSelect = document.getElementById("settingsThemeSelect");
+
+    function applyTheme() {
+      const theme = state.settings.theme || "ocean";
+      document.body.classList.remove("theme-ocean", "theme-dark", "theme-purple", "theme-green");
+      document.body.classList.add(`theme-${theme}`);
+    }
+
+    function renderSettingsHeader() {
+      appTitle.textContent = state.settings.title || defaultSettings.title;
+      appSubtitle.textContent = state.settings.subtitle || defaultSettings.subtitle;
+      appLogo.src = state.settings.logo || defaultSettings.logo;
+      applyTheme();
+    }
+
+    function renderFolders() {
+      folderGrid.innerHTML = "";
+
+      if (!state.folders.length) {
+        emptyState.style.display = "block";
+        return;
+      } else {
+        emptyState.style.display = "none";
+      }
+
+      state.folders.forEach(folder => {
+        const card = document.createElement("div");
+        card.className = "folder-card";
+        card.dataset.id = folder.id;
+
+        card.innerHTML = `
+          <div class="folder-header">
+            <div class="folder-icon-wrap">
+              <div class="folder-icon">${folder.icon || "📁"}</div>
+            </div>
+            <div class="folder-text">
+              <div class="folder-name">${folder.name}</div>
+              <div class="folder-tag">${folder.tag || ""}</div>
+            </div>
+          </div>
+          <div class="folder-footer">
+            <span class="folder-count">
+              <span class="folder-count-dot"></span>
+              ${folder.links.length} site(s)
+            </span>
+            <div class="folder-actions">
+              <button class="folder-action-btn" data-action="edit" title="Editar pasta">✏</button>
+              <button class="folder-action-btn" data-action="copy" title="Copiar pasta">⧉</button>
+              <button class="folder-action-btn danger" data-action="delete" title="Excluir pasta">🗑</button>
+            </div>
+          </div>
+        `;
+
+        // Abrir pasta ao clicar no card
+        card.addEventListener("click", () => openFolder(folder.id));
+
+        // Ações individuais (evitam abrir pasta)
+        const actionButtons = card.querySelectorAll(".folder-action-btn");
+        actionButtons.forEach(btn => {
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const action = btn.dataset.action;
+            handleFolderAction(folder.id, action);
+          });
+        });
+
+        folderGrid.appendChild(card);
+      });
+    }
+
+    function handleFolderAction(folderId, action) {
+      if (action === "edit") {
+        const folder = state.folders.find(f => f.id === folderId);
+        if (!folder) return;
+
+        currentFormContext = { type: "folder-edit", folderId };
+
+        formModalTitle.textContent = "Editar pasta";
+        formModalSubtitle.textContent = "Ajuste o nome, ícone ou descrição";
+        formContent.innerHTML = `
+          <div class="field-group">
+            <label>Nome da pasta</label>
+            <input id="folderNameInput" type="text" value="${folder.name}">
+          </div>
+          <div class="field-group">
+            <label>Ícone (emoji opcional)</label>
+            <input id="folderIconInput" type="text" value="${folder.icon || "📁"}">
+          </div>
+          <div class="field-group">
+            <label>Descrição (opcional)</label>
+            <input id="folderTagInput" type="text" value="${folder.tag || ""}">
+          </div>
+        `;
+        formModal.classList.add("show");
+      }
+
+      if (action === "copy") {
+        const folder = state.folders.find(f => f.id === folderId);
+        if (!folder) return;
+
+        const clone = {
+          id: uuid(),
+          name: folder.name + " (cópia)",
+          icon: folder.icon,
+          tag: folder.tag,
+          links: folder.links.map(l => ({ ...l, id: uuid() }))
+        };
+        state.folders.push(clone);
+        saveData();
+        renderFolders();
+      }
+
+      if (action === "delete") {
+        const folder = state.folders.find(f => f.id === folderId);
+        if (!folder) return;
+        const ok = confirm(`Tem certeza que deseja excluir a pasta "${folder.name}" e todos os sites dentro dela?`);
+        if (!ok) return;
+
+        state.folders = state.folders.filter(f => f.id !== folderId);
+        if (currentFolderId === folderId) {
+          folderModal.classList.remove("show");
+          currentFolderId = null;
+        }
+        saveData();
+        renderFolders();
+      }
+    }
+
+    function openFolder(id) {
+      currentFolderId = id;
+      pendingReorder = { folderId: null, dirty: false };
+      saveOrderBtn.style.display = "none";
+
+      const folder = state.folders.find(f => f.id === id);
+      folderModalTitle.textContent = folder.name;
+      folderModalSubtitle.textContent = `${folder.links.length} site(s)`;
+      renderSites(folder);
+      folderModal.classList.add("show");
+    }
+
+    function renderSites(folder) {
+      siteList.innerHTML = "";
+
+      if (!folder.links.length) {
+        siteList.innerHTML =
+          '<p style="font-size:12px;color:#9ca3af;">Nenhum site ainda. Clique em "Adicionar site".</p>';
+        return;
+      }
+
+      let draggedId = null;
+
+      folder.links.forEach(link => {
+        const item = document.createElement("div");
+        item.className = "site-item";
+        item.draggable = true;
+        item.dataset.id = link.id;
+
+        item.innerHTML = `
+          <strong>${link.name}</strong><br>
+          <span>${link.url}</span>
+          <div style="margin-top:6px; display:flex; gap:6px;">
+            <button class="folder-action-btn" data-action="edit" title="Editar link">✏</button>
+            <button class="folder-action-btn danger" data-action="delete" title="Excluir link">🗑</button>
+          </div>
+        `;
+
+        // Drag & drop
+        item.addEventListener("dragstart", () => {
+          draggedId = link.id;
+          item.classList.add("dragging");
+        });
+
+        item.addEventListener("dragend", () => {
+          draggedId = null;
+          item.classList.remove("dragging");
+        });
+
+        item.addEventListener("dragover", (ev) => {
+          ev.preventDefault();
+        });
+
+        item.addEventListener("drop", (ev) => {
+          ev.preventDefault();
+          if (!draggedId || draggedId === link.id) return;
+
+          const folderInState = state.folders.find(f => f.id === folder.id);
+          if (!folderInState) return;
+
+          const fromIndex = folderInState.links.findIndex(l => l.id === draggedId);
+          const toIndex = folderInState.links.findIndex(l => l.id === link.id);
+          if (fromIndex === -1 || toIndex === -1) return;
+
+          const [moved] = folderInState.links.splice(fromIndex, 1);
+          folderInState.links.splice(toIndex, 0, moved);
+
+          pendingReorder = { folderId: folder.id, dirty: true };
+          saveOrderBtn.style.display = "inline-flex";
+
+          renderSites(folderInState);
+          renderFolders();
+        });
+
+        // Impedir propagação nos botões (editar / excluir)
+        const actionButtons = item.querySelectorAll(".folder-action-btn");
+        actionButtons.forEach(btn => {
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const action = btn.dataset.action;
+
+            const folderInState = state.folders.find(f => f.id === folder.id);
+            if (!folderInState) return;
+
+            if (action === "edit") {
+              currentFormContext = { type: "site-edit", folderId: folderInState.id, siteId: link.id };
+              formModalTitle.textContent = "Editar site";
+              formModalSubtitle.textContent = `Pasta: ${folderInState.name}`;
+              formContent.innerHTML = `
+                <div class="field-group">
+                  <label>Nome do site</label>
+                  <input id="siteNameInput" type="text" value="${link.name}">
+                </div>
+                <div class="field-group">
+                  <label>URL</label>
+                  <input id="siteUrlInput" type="text" value="${link.url}">
+                </div>
+              `;
+              formModal.classList.add("show");
+            }
+
+            if (action === "delete") {
+              const ok = confirm(`Deseja apagar este link?`);
+              if (!ok) return;
+
+              folderInState.links = folderInState.links.filter(l => l.id !== link.id);
+              saveData();
+              renderSites(folderInState);
+              renderFolders();
+            }
+          });
+        });
+
+        // Clique abre o site
+        item.onclick = () => window.open(link.url, "_blank");
+
+        siteList.appendChild(item);
+      });
+    }
+
+    folderModalClose.onclick = () => folderModal.classList.remove("show");
+    formModalClose.onclick = () => formModal.classList.remove("show");
+    formCancel.onclick = () => formModal.classList.remove("show");
+
+    // Salvar ordem após reordenar
+    saveOrderBtn.onclick = () => {
+      if (!pendingReorder.dirty || !pendingReorder.folderId) return;
+      saveData();
+      pendingReorder = { folderId: null, dirty: false };
+      saveOrderBtn.style.display = "none";
+      alert("Ordem dos links salva com sucesso! ✅");
+    };
+
+    // NOVA PASTA
+    newFolderBtn.onclick = () => {
+      currentFormContext = { type: "folder-new" };
+      formModalTitle.textContent = "Nova pasta";
+      formModalSubtitle.textContent = "Crie uma pasta temática para organizar seus sites";
+      formContent.innerHTML = `
+        <div class="field-group">
+          <label>Nome da pasta</label>
+          <input id="folderNameInput" type="text" placeholder="Ex: IAs para Imagens, Vídeo e Voz">
+        </div>
+        <div class="field-group">
+          <label>Ícone (emoji opcional)</label>
+          <input id="folderIconInput" type="text" placeholder="Ex: 🤖">
+        </div>
+        <div class="field-group">
+          <label>Descrição (opcional)</label>
+          <input id="folderTagInput" type="text" placeholder="Ex: Ferramentas criativas que uso todo dia">
+        </div>
+      `;
+      formModal.classList.add("show");
+    };
+
+    // BOTÃO ADICIONAR SITE
+    addSiteBtn.onclick = () => {
+      const folder = state.folders.find(f => f.id === currentFolderId);
+      if (!folder) return;
+
+      currentFormContext = { type: "site-new", folderId: folder.id };
+      formModalTitle.textContent = "Adicionar site";
+      formModalSubtitle.textContent = `Pasta: ${folder.name}`;
+      formContent.innerHTML = `
+        <div class="field-group">
+          <label>Nome do site</label>
+          <input id="siteNameInput" type="text" placeholder="Ex: Midjourney">
+        </div>
+        <div class="field-group">
+          <label>URL</label>
+          <input id="siteUrlInput" type="text" placeholder="https://...">
+        </div>
+      `;
+      formModal.classList.add("show");
+    };
+
+    // SALVAR FORM (pasta / site)
+    formSave.onclick = () => {
+      if (!currentFormContext) return;
+
+      if (currentFormContext.type === "folder-new") {
+        const name = document.getElementById("folderNameInput").value.trim() || "Nova pasta";
+        const icon = document.getElementById("folderIconInput").value.trim() || "📁";
+        const tag = document.getElementById("folderTagInput").value.trim();
+
+        state.folders.push({
+          id: uuid(),
+          name,
+          icon,
+          tag,
+          links: []
+        });
+        saveData();
+        renderFolders();
+        formModal.classList.remove("show");
+      }
+
+      if (currentFormContext.type === "folder-edit") {
+        const folder = state.folders.find(f => f.id === currentFormContext.folderId);
+        if (!folder) return;
+
+        folder.name = document.getElementById("folderNameInput").value.trim() || folder.name;
+        folder.icon = document.getElementById("folderIconInput").value.trim() || folder.icon;
+        folder.tag = document.getElementById("folderTagInput").value.trim();
+
+        saveData();
+        renderFolders();
+        formModal.classList.remove("show");
+      }
+
+      if (currentFormContext.type === "site-new") {
+        const folder = state.folders.find(f => f.id === currentFormContext.folderId);
+        if (!folder) return;
+
+        const name = document.getElementById("siteNameInput").value.trim() || "Novo site";
+        const url = document.getElementById("siteUrlInput").value.trim() || "#";
+
+        folder.links.push({
+          id: uuid(),
+          name,
+          url
+        });
+
+        saveData();
+        renderSites(folder);
+        renderFolders();
+        formModal.classList.remove("show");
+      }
+
+      if (currentFormContext.type === "site-edit") {
+        const folder = state.folders.find(f => f.id === currentFormContext.folderId);
+        if (!folder) return;
+
+        const link = folder.links.find(l => l.id === currentFormContext.siteId);
+        if (!link) return;
+
+        link.name = document.getElementById("siteNameInput").value.trim() || link.name;
+        link.url = document.getElementById("siteUrlInput").value.trim() || link.url;
+
+        saveData();
+        renderSites(folder);
+        renderFolders();
+        formModal.classList.remove("show");
+      }
+    };
+
+    // EXPORTAR DADOS PARA JSON
+    document.getElementById("exportBtn").onclick = () => {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "oceano-workspace.json";
+      a.click();
+
+      URL.revokeObjectURL(url);
+    };
+
+    // IMPORTAR DADOS DO JSON
+    const importInput = document.getElementById("importInput");
+
+    document.getElementById("importBtn").onclick = () => importInput.click();
+
+    importInput.onchange = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.folders) throw new Error("Arquivo inválido");
+
+          state = {
+            folders: imported.folders || [],
+            settings: imported.settings ? { ...defaultSettings, ...imported.settings } : { ...defaultSettings }
+          };
+          saveData();
+          renderSettingsHeader();
+          renderFolders();
+          alert("Importação concluída com sucesso! 🔄");
+        } catch (err) {
+          alert("Arquivo inválido ou corrompido ❌");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      topClock.textContent = `${hh}:${mm}`;
+    }
+
+    // --------- CONFIGURAÇÕES (NOME, LOGO, TEMA) ----------
+
+    function openSettingsModal() {
+      settingsTitleInput.value = state.settings.title || "";
+      settingsSubtitleInput.value = state.settings.subtitle || "";
+      settingsLogoInput.value = state.settings.logo || "";
+      settingsThemeSelect.value = state.settings.theme || "ocean";
+      settingsModal.classList.add("show");
+    }
+
+    settingsBtn.onclick = openSettingsModal;
+    settingsClose.onclick = () => settingsModal.classList.remove("show");
+    settingsCancel.onclick = () => settingsModal.classList.remove("show");
+
+    settingsSave.onclick = () => {
+      const title = settingsTitleInput.value.trim() || defaultSettings.title;
+      const subtitle = settingsSubtitleInput.value.trim() || defaultSettings.subtitle;
+      const logo = settingsLogoInput.value.trim() || defaultSettings.logo;
+      const theme = settingsThemeSelect.value || "ocean";
+
+      state.settings = { title, subtitle, logo, theme };
+      saveData();
+      renderSettingsHeader();
+      settingsModal.classList.remove("show");
+    };
+
+    // INIT
+    renderSettingsHeader();
+    renderFolders();
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
+</html>
